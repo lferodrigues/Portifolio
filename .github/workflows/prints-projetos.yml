@@ -48,6 +48,21 @@ jobs:
               "jhonbat": "https://jhon-bat-teatcher-three.vercel.app/",
           }
 
+          # botões de pop-ups (ex.: "instale o app") a fechar antes do print
+          DISMISS = {
+              "jhonbat": ["Agora não"],
+          }
+
+          async def fechar_popups(page, slug):
+              for nome in DISMISS.get(slug, []):
+                  try:
+                      btn = page.get_by_role("button", name=nome)
+                      if await btn.count() and await btn.first.is_visible():
+                          await btn.first.click(timeout=3000)
+                          await page.wait_for_timeout(800)
+                  except Exception as e:
+                      print(f"[aviso] {slug} (pop-up): {e}")
+
           async def main():
               async with async_playwright() as p:
                   browser = await p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
@@ -65,6 +80,7 @@ jobs:
                           print(f"[aviso] {url}: {e}")
                       # rola a página para disparar animações/lazy-load e volta ao topo
                       await page.wait_for_timeout(6000)
+                      await fechar_popups(page, slug)
                       for y in (400, 900, 1600, 0):
                           try:
                               await page.evaluate(f"window.scrollTo(0, {y})")
@@ -75,6 +91,7 @@ jobs:
                               except Exception:
                                   pass
                           await page.wait_for_timeout(1200)
+                      await fechar_popups(page, slug)
                       print(f"{slug}: url final = {page.url}")
                       png = await page.screenshot(type="png")
                       # se ainda saiu em branco, espera mais e tenta de novo
