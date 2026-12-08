@@ -45,6 +45,7 @@ jobs:
               "garbosasystem": "https://garbosaturismo.com.br/sistema",
               "mulheresmil": "https://mulheresmil.com.br",
               "inspiralojaoficial": "https://inspiralojaoficial.com.br",
+              "jhonbat": "https://jhon-bat-teatcher-three.vercel.app/",
           }
 
           async def main():
