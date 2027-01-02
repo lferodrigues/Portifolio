@@ -119,6 +119,8 @@ p{margin:0 0 1em}
 .tab b{font:700 .62rem/1 var(--mono);padding:2px 3px;border-radius:3px}
 .tab b.ts{color:#fff;background:#3178c6}.tab b.md{color:#fff;background:#6b6b75}
 .ed-code{margin:0;padding:16px 14px 18px 0;font-size:.76rem;line-height:1.7;color:#d4d4d4;overflow-x:auto;white-space:pre;tab-size:2}
+/* entre celular e desktop o quadro encolhe: a fonte acompanha a largura para o codigo nao criar barra de rolagem */
+@media (min-width:861px) and (max-width:1199px){.editor{container-type:inline-size}.ed-code{font-size:min(.76rem,3.5cqi)}}
 .ed-code .ln{display:inline-block;width:2.8em;padding-right:1em;text-align:right;color:#5a5a60;user-select:none}
 .caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.15em;background:var(--gold);animation:blink 1.05s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
