@@ -197,6 +197,7 @@ p{margin:0 0 1em}
   .bio-photo{height:min(100vw - 32px,58vh)}
   .bio-photo img{object-position:50% 12%}
   .bio-text{padding:24px 20px;max-height:none;overflow:visible}
+  .bio-text p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 }
 .edu{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
 .edu li{border-left:3px solid var(--gold);background:var(--card);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
