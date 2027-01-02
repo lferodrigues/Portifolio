@@ -246,8 +246,14 @@ p{margin:0 0 1em}
 .cert:hover{border-color:var(--gold);transform:translateY(-3px)}
 .cert .im{aspect-ratio:4/3;background:#fff}
 .cert img{width:100%;height:100%;object-fit:contain}
-.cert span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:.82rem;font-weight:500}
-.cert span .ico{color:var(--gold)}
+.cert{cursor:zoom-in}
+/* certificado ampliado */
+.cert-view{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:calc(100vw - 24px);max-height:none;padding:0;border:0;background:transparent;color:var(--text);overflow:visible;text-align:center}
+.cert-view::backdrop{background:rgba(0,0,0,.88)}
+.cert-view img{display:block;width:min(1100px,calc(100vw - 24px),calc((100vh - 170px)*1.4));height:auto;max-height:calc(100vh - 170px);object-fit:contain;background:#fff;border-radius:8px}
+.cert-view .btn{margin-top:16px}
+.cv-close{display:grid;place-items:center;width:44px;height:44px;margin:0 0 10px auto;border-radius:50%;border:1px solid #3a3a40;background:var(--card);color:var(--text);cursor:pointer}
+.cv-close:hover{border-color:var(--gold);color:var(--gold)}
 .certs.collapsed .cert:nth-child(n+13){display:none}
 .certs-more{text-align:center;margin-top:30px}
 
